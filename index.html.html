@@ -1,139 +1,1994 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saafan's Game night</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <title>جيبوردي مصر — Round 1</title>
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    :root {
+      --bg-deep: #24050a;
+      --bg-mid: #4e0e18;
+      --bg-card: #701423;
+      --bg-card-hover: #961b2f;
+      --bg-answered: #24070c;
+      --gold: #f5c542;
+      --gold-bright: #ffe072;
+      --gold-dim: #b88e1d;
+      --team1: #f87171;
+      --team1-bg: rgba(239, 68, 68, 0.16);
+      --team2: #60a5fa;
+      --team2-bg: rgba(59, 130, 246, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --radius-md: 12px;
+      --font-ar: 'Cairo', 'Tajawal', 'Segoe UI', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background 0.45s ease;
+    }
+
+    body.turn-team1 {
+      --bg-deep: #24050a;
+      --bg-mid: #4e0e18;
+      --bg-card: #701423;
+      --bg-card-hover: #991b2e;
+      --bg-answered: #24070c;
+      --cat-top: #7f1d1d;
+      --cat-bot: #450a0a;
+      --cell-top: #8b1e2e;
+      --front-top: #7f1d1d;
+      --front-mid: #4a0a12;
+      --front-bot: #2b0509;
       background:
-        radial-gradient(circle at 10% 20%, rgba(255, 94, 98, 0.14), transparent 35%),
-        radial-gradient(circle at 90% 10%, rgba(123, 97, 255, 0.16), transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(255, 184, 0, 0.14), transparent 40%),
-        #fffaf5;
+        radial-gradient(circle at 20% 0%, rgba(239, 68, 68, 0.28), transparent 48%),
+        radial-gradient(circle at 80% 100%, rgba(245, 197, 66, 0.12), transparent 42%),
+        linear-gradient(160deg, #210408 0%, #470c14 55%, #1c0407 100%);
     }
-    .font-arabic {
-      font-family: 'Cairo', sans-serif;
+
+    body.turn-team2 {
+      --bg-deep: #050a24;
+      --bg-mid: #0b1a52;
+      --bg-card: #0e2878;
+      --bg-card-hover: #1a3fb0;
+      --bg-answered: #081233;
+      --cat-top: #1d4ed8;
+      --cat-bot: #0b1c5a;
+      --cell-top: #1d4ed8;
+      --front-top: #1e40af;
+      --front-mid: #0d1f5c;
+      --front-bot: #07123b;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(59, 130, 246, 0.30), transparent 48%),
+        radial-gradient(circle at 80% 100%, rgba(245, 197, 66, 0.12), transparent 42%),
+        linear-gradient(160deg, #050a24 0%, #0d2163 55%, #060f33 100%);
     }
-    .card-hover {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+
+    button, input {
+      font-family: inherit;
     }
-    .card-hover:hover {
-      transform: translateY(-6px);
+
+    /* Sticky Top Scoreboard Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      flex-shrink: 0;
+      background: rgba(5, 10, 36, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.22);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
+      padding: 7px 12px;
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .team-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .team-panel.team1 {
+      background: var(--team1-bg);
+      border-color: rgba(239, 68, 68, 0.42);
+    }
+
+    .team-panel.team2 {
+      background: var(--team2-bg);
+      border-color: rgba(59, 130, 246, 0.42);
+    }
+
+    body.turn-team1 .team-panel.team1 {
+      border-color: #f87171;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.24);
+    }
+
+    body.turn-team2 .team-panel.team2 {
+      border-color: #60a5fa;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);
+      background: rgba(59, 130, 246, 0.24);
+    }
+
+    .turn-dot {
+      display: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-left: 5px;
+      vertical-align: middle;
+      animation: pulseTurn 1.2s ease-in-out infinite;
+    }
+
+    .team1 .turn-dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+    .team2 .turn-dot { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+
+    body.turn-team1 .team1 .turn-dot,
+    body.turn-team2 .team2 .turn-dot {
+      display: inline-block;
+    }
+
+    @keyframes pulseTurn {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .turn-pill {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      white-space: nowrap;
+    }
+
+    body.turn-team1 .turn-pill { background: rgba(220, 38, 38, 0.72); border-color: #fca5a5; }
+    body.turn-team2 .turn-pill { background: rgba(37, 99, 235, 0.72); border-color: #93c5fd; }
+
+    .team-panel.active-flash {
+      transform: scale(1.03);
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.65);
+      border-color: var(--success);
+    }
+
+    .team-panel.wrong-flash {
+      transform: scale(0.98);
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.72);
+      border-color: #ef4444;
+    }
+
+    .team-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .team-name-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 1px 2px;
+      width: 136px;
+      max-width: 100%;
+      outline: none;
+    }
+
+    .team-name-input:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .team-score {
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+      font-weight: 900;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .team1 .team-score { color: var(--team1); }
+    .team2 .team-score { color: var(--team2); }
+
+    .add-score-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #04101f;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .team1 .add-score-btn {
+      background: linear-gradient(135deg, #fca5a5, #dc2626);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+      color: #fff;
+    }
+
+    .team2 .add-score-btn {
+      background: linear-gradient(135deg, #93c5fd, #2563eb);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+      color: #fff;
+    }
+
+    .add-score-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .add-score-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .add-score-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .add-score-btn .btn-val {
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .brand-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 0 8px;
+    }
+
+    .brand-title {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: var(--gold);
+      text-shadow: 0 2px 14px rgba(245, 197, 66, 0.45);
+      white-space: nowrap;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .progress-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: rgba(245, 197, 66, 0.18);
+      border-color: var(--gold);
+    }
+
+    /* Main Board */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .board-scroller {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-x: hidden;
+    }
+
+    .board {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-rows: auto repeat(5, minmax(0, 1fr));
+      gap: clamp(5px, 0.7vw, 9px);
+      width: 100%;
+      min-height: 0;
+    }
+
+    .cat-header {
+      background: linear-gradient(180deg, var(--cat-top) 0%, var(--cat-bot) 100%);
+      transition: background 0.45s ease;
+      border: 1.5px solid var(--gold-dim);
+      border-radius: 10px;
+      padding: clamp(6px, 0.9vh, 10px) 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: clamp(50px, 9vh, 68px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      min-width: 0;
+    }
+
+    .cat-emoji {
+      font-size: clamp(0.95rem, 1.45vw, 1.25rem);
+      line-height: 1;
+    }
+
+    .cat-name {
+      font-size: clamp(0.68rem, 1.05vw, 0.9rem);
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      line-height: 1.15;
+      overflow-wrap: break-word;
+    }
+
+    .q-cell {
+      position: relative;
+      height: 100%;
+      min-height: clamp(48px, 9.5vh, 80px);
+      border-radius: 10px;
+      border: 1.5px solid rgba(245, 197, 66, 0.35);
+      background: linear-gradient(155deg, var(--cell-top) 0%, var(--bg-card) 100%);
+      color: var(--gold);
+      font-size: clamp(1.05rem, 2vw, 1.65rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      min-width: 0;
+      padding: 2px;
+    }
+
+    .q-cell:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.03);
+      background: linear-gradient(155deg, var(--bg-card-hover) 0%, var(--bg-card) 100%);
+      border-color: var(--gold-bright);
+      box-shadow: 0 12px 26px rgba(245, 197, 66, 0.25), 0 0 18px rgba(59, 130, 246, 0.45);
+      z-index: 2;
+    }
+
+    .q-cell:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .q-cell.answered {
+      background: var(--bg-answered);
+      border-color: rgba(148, 163, 184, 0.16);
+      color: rgba(148, 163, 184, 0.35);
+      cursor: default;
+      box-shadow: none;
+      text-shadow: none;
+    }
+
+    .q-cell.answered .answered-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+      max-width: 96%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .q-cell.answered.won-team1 .answered-badge {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .q-cell.answered.won-team2 .answered-badge {
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+    }
+
+    .q-cell.answered.wrong-team1 .answered-badge {
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
+      border: 1px dashed rgba(239, 68, 68, 0.38);
+    }
+
+    .q-cell.answered.wrong-team2 .answered-badge {
+      background: rgba(59, 130, 246, 0.12);
+      color: #60a5fa;
+      border: 1px dashed rgba(59, 130, 246, 0.38);
+    }
+
+    /* Overlay & 3D Rotating Card Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 78px 16px 18px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeInBg 0.22s ease forwards;
+    }
+
+    @keyframes fadeInBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .card-scene {
+      width: 100%;
+      max-width: 740px;
+      min-height: min(370px, 72dvh);
+      perspective: 1400px;
+    }
+
+    .card-flipper {
+      position: relative;
+      width: 100%;
+      min-height: min(370px, 72dvh);
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: cardEnterSpin 0.65s cubic-bezier(0.2, 0.9, 0.3, 1.08);
+    }
+
+    @keyframes cardEnterSpin {
+      0% {
+        opacity: 0;
+        transform: rotateY(-95deg) scale(0.7);
+      }
+      100% {
+        opacity: 1;
+        transform: rotateY(0deg) scale(1);
+      }
+    }
+
+    .card-flipper.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-height: min(370px, 72dvh);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 24px;
+      padding: 24px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(245, 197, 66, 0.45);
+    }
+
+    .card-front {
+      background: linear-gradient(155deg, var(--front-top) 0%, var(--front-mid) 65%, var(--front-bot) 100%);
+    }
+
+    .card-back {
+      background: linear-gradient(155deg, #0d2b45 0%, #071c36 55%, #051329 100%);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 2.5px rgba(34, 197, 94, 0.65);
+      transform: rotateY(180deg);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .score-badge {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #09112b;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 900;
+      box-shadow: 0 4px 16px rgba(245, 197, 66, 0.35);
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 4px 0;
+    }
+
+    .flag-frame {
+      width: 220px;
+      max-width: 78%;
+      aspect-ratio: 3 / 2;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      background: #fff;
+    }
+
+    .flag-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .question-text {
+      font-size: clamp(1.22rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+      line-height: 1.5;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      max-width: 640px;
+    }
+
+    .answer-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.16);
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.38);
+    }
+
+    .answer-text {
+      font-size: clamp(1.45rem, 3.1vw, 2.2rem);
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 4px 18px rgba(245, 197, 66, 0.35);
+      line-height: 1.35;
+    }
+
+    .answer-note {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      max-width: 580px;
+      line-height: 1.5;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #071236;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 197, 66, 0.38);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-correct {
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #052e16;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-wrong {
+      background: linear-gradient(135deg, #fca5a5, #dc2626);
+      color: #450a0a;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-correct:hover, .btn-wrong:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .decision-prompt {
+      width: 100%;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+
+    .btn-team-award {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #04101f;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-team-award.t1 {
+      background: linear-gradient(135deg, #7dd3fc, #0ea5e9);
+    }
+
+    .btn-team-award.t2 {
+      background: linear-gradient(135deg, #fda4af, #f43f5e);
+    }
+
+    .btn-team-award:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-team-deduct {
+      border: 1.5px solid rgba(239, 68, 68, 0.65);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #fecaca;
+      background: rgba(127, 29, 29, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-team-deduct:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: rgba(185, 28, 28, 0.88);
+    }
+
+    .btn-team-deduct:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Simple Dialog (Reset / Game Over) */
+    .dialog-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .dialog-overlay.open {
+      display: flex;
+    }
+
+    .dialog-box {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(160deg, #10246e, #07123b);
+      border: 2px solid var(--gold-dim);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .dialog-box h2 {
+      font-size: 1.55rem;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .dialog-box p {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .final-scores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .final-score-card {
+      padding: 14px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .final-score-card .fs-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .final-score-card .fs-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+    }
+
+    .final-score-card.winner {
+      border-color: var(--gold);
+      background: rgba(245, 197, 66, 0.14);
+    }
+
+    .icon-btn.ai-btn {
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.25), rgba(245, 197, 66, 0.12));
+      border-color: rgba(245, 197, 66, 0.65);
+      color: var(--gold-bright);
+    }
+
+    .icon-btn.ai-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.4), rgba(245, 197, 66, 0.22));
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .loading-overlay.open {
+      display: flex;
+    }
+
+    .spinner {
+      width: 52px;
+      height: 52px;
+      border: 4px solid rgba(245, 197, 66, 0.2);
+      border-top-color: var(--gold-bright);
+      border-radius: 50%;
+      animation: spinLoader 0.85s linear infinite;
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .loading-sub {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .flag-frame.square-flag {
+      width: 170px;
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid var(--gold-dim);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .topbar-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .brand-center {
+        grid-column: 1 / -1;
+        order: -1;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .team-panel {
+        padding: 5px 8px;
+      }
+      .team-score {
+        font-size: 1.25rem;
+      }
+      .team-name-input {
+        width: 92px;
+        font-size: 0.82rem;
+      }
+      .modal-overlay {
+        padding-top: 120px;
+      }
+      .card-face {
+        padding: 18px 16px;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen text-[#282240] flex flex-col">
+<body class="turn-team1">
 
-  <!-- Top Bar -->
-  <header class="w-full max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FF5E62] via-[#FFB800] to-[#7B61FF] flex items-center justify-center text-white text-xl shadow-md">
-        🎉
+  <!-- Persistent Top Scoreboard -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="team-panel team1" id="panelTeam1">
+        <div class="team-info">
+          <div style="display:flex;align-items:center;"><span class="turn-dot"></span><input type="text" id="nameTeam1" class="team-name-input" value="الفريق الأول" aria-label="اسم الفريق الأول" /></div>
+          <div class="team-score" id="scoreTeam1">0</div>
+        </div>
+        <button type="button" class="add-score-btn" id="btnAddTeam1" title="إضافة نقاط السؤال المفتوح للفريق الأول" disabled>
+          <span>+</span>
+          <span class="btn-val" id="valTeam1"></span>
+        </button>
       </div>
-      <div>
-        <h1 class="font-extrabold text-lg sm:text-xl leading-tight">
-          Saafan's <span class="text-[#FF5E62]">Game night</span>
-        </h1>
-        <p class="font-arabic text-xs font-bold text-[#7B61FF]">ليلة الألعاب</p>
+
+      <div class="brand-center">
+        <div class="brand-title" id="brandTitle">جيبوردي مصر — Round 1</div>
+        <div class="toolbar-actions">
+          <span class="turn-pill" id="turnPill">الدور: الفريق الأول</span>
+          <button type="button" class="icon-btn" id="switchTurnBtn" title="تبديل الدور بين الفريقين">⇄ تبديل الدور</button>
+          <span class="progress-pill" id="progressPill">0 / 35</span>
+          <button type="button" class="icon-btn" id="soundToggleBtn" title="تشغيل أو كتم الصوت">🔊 صوت</button>
+          <button type="button" class="icon-btn ai-btn" id="newRoundBtn" title="توليد راوند جديد بأسئلة جديدة من Gemini">✨ راوند جديد</button>
+          <button type="button" class="icon-btn" id="resetBtn" title="إعادة الجولة الحالية من الأول">↺ لعبة جديدة</button>
+        </div>
+      </div>
+
+      <div class="team-panel team2" id="panelTeam2">
+        <div class="team-info">
+          <div style="display:flex;align-items:center;"><span class="turn-dot"></span><input type="text" id="nameTeam2" class="team-name-input" value="الفريق التاني" aria-label="اسم الفريق التاني" /></div>
+          <div class="team-score" id="scoreTeam2">0</div>
+        </div>
+        <button type="button" class="add-score-btn" id="btnAddTeam2" title="إضافة نقاط السؤال المفتوح للفريق التاني" disabled>
+          <span>+</span>
+          <span class="btn-val" id="valTeam2"></span>
+        </button>
       </div>
     </div>
-    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#FFB800]/40 text-xs font-bold text-[#585070] shadow-sm">
-      ✨ Game Hub
-    </span>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-6 pt-8 pb-16 flex flex-col items-center">
-    <div class="text-center max-w-2xl mb-12">
-      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-3">
-        Pick a game &amp;
-        <span class="inline-block pb-2 leading-relaxed text-transparent bg-clip-text bg-gradient-to-r from-[#FF5E62] via-[#FFB800] to-[#7B61FF]">
-          let's play!
-        </span>
-      </h2>
-      <p class="text-[#585070] text-sm sm:text-base leading-relaxed">
-        One link for every hangout. Tap a game below to jump right in from your phone or TV.
-      </p>
-    </div>
-
-    <!-- Games Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
-
-      <!-- Game 1: Who is more likely to... (LIVE) -->
-      <a
-        href="https://who-is-most-likely-8sn8j9uvb-saafan2001-coders-projects.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="card-hover group bg-white rounded-[2rem] p-7 border-2 border-[#FF5E62]/15 shadow-[0_14px_40px_rgba(255,94,98,0.10)] flex flex-col justify-between"
-      >
-        <div>
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-14 h-14 rounded-2xl bg-[#FF5E62]/10 text-3xl flex items-center justify-center">
-              👑
-            </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold border border-emerald-200">
-              ● LIVE
-            </span>
-          </div>
-          <h3 class="text-2xl font-extrabold mb-1 group-hover:text-[#FF5E62] transition-colors">
-            Who is more likely to...
-          </h3>
-          <p class="font-arabic text-base font-bold text-[#7B61FF] mb-3 leading-relaxed">
-            مين أكتر واحد ممكن؟
-          </p>
-          <p class="text-sm text-[#585070] leading-relaxed mb-6">
-            Real-time multiplayer voting from everyone's phone with custom selfies, 30-second timers, bar charts, and a winner spotlight.
-          </p>
-        </div>
-        <div class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FF5E62] to-[#FF9966] text-white font-extrabold text-sm text-center shadow-md group-hover:shadow-lg transition-shadow">
-          Play Now →
-        </div>
-      </a>
-
-      <!-- Game 2: Jeopardy (LIVE) -->
-      <a
-        href="https://jeopardy-game-rouge.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="card-hover group bg-white rounded-[2rem] p-7 border-2 border-[#7B61FF]/20 shadow-[0_14px_40px_rgba(123,97,255,0.10)] flex flex-col justify-between"
-      >
-        <div>
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-14 h-14 rounded-2xl bg-[#7B61FF]/10 text-3xl flex items-center justify-center">
-              🧠
-            </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold border border-emerald-200">
-              ● LIVE
-            </span>
-          </div>
-          <h3 class="text-2xl font-extrabold mb-1 group-hover:text-[#7B61FF] transition-colors">
-            Jeopardy
-          </h3>
-          <p class="font-arabic text-base font-bold text-[#585070] mb-3 leading-relaxed">
-            جيبردي مصري
-          </p>
-          <p class="text-sm text-[#585070] leading-relaxed mb-6">
-            Team trivia board with categories, escalating points, buzzer timers, and surprise double-score cards.
-          </p>
-        </div>
-        <div class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#7B61FF] to-[#5E60CE] text-white font-extrabold text-sm text-center shadow-md group-hover:shadow-lg transition-shadow">
-          Play Now →
-        </div>
-      </a>
-
+  <!-- Game Board -->
+  <main class="main-wrap">
+    <div class="board-scroller">
+      <div class="board" id="gameBoard" role="grid" aria-label="لوحة أسئلة جيبوردي"></div>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="w-full py-6 text-center text-xs font-semibold text-[#585070]/70">
-    Hosted for Saafan's Game night
-  </footer>
+  <!-- 3D Flip Card Question Modal -->
+  <div class="modal-overlay" id="questionModal" aria-modal="true" role="dialog">
+    <div class="card-scene">
+      <div class="card-flipper" id="cardFlipper">
+        <!-- Front: Question -->
+        <section class="card-face card-front">
+          <div class="card-meta">
+            <span class="meta-badge" id="modalCategoryFront"></span>
+            <span class="meta-badge" id="modalTurnFront"></span>
+            <span class="meta-badge score-badge" id="modalScoreFront"></span>
+          </div>
+          <div class="card-body">
+            <div class="flag-frame" id="modalFlagContainer" style="display:none;"></div>
+            <div class="question-text" id="modalQuestionText"></div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn-primary" id="revealAnswerBtn">🔄 إظهار الإجابة</button>
+            <button type="button" class="btn-secondary" id="closeNoPointFrontBtn">محدش جاوب / إغلاق</button>
+          </div>
+        </section>
 
+        <!-- Back: Answer -->
+        <section class="card-face card-back">
+          <div class="card-meta">
+            <span class="meta-badge" id="modalCategoryBack"></span>
+            <span class="meta-badge" id="modalTurnBack"></span>
+            <span class="meta-badge score-badge" id="modalScoreBack"></span>
+          </div>
+          <div class="card-body">
+            <span class="answer-label">الإجابة الصحيحة</span>
+            <div class="answer-text" id="modalAnswerText"></div>
+            <div class="answer-note" id="modalAnswerNote" style="display:none;"></div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn-correct" id="answerRightBtn">✅ صح</button>
+            <button type="button" class="btn-wrong" id="answerWrongBtn">❌ غلط</button>
+            <button type="button" class="btn-secondary" id="flipBackBtn">↩ رجوع للسؤال</button>
+            <button type="button" class="btn-secondary" id="closeNoPointBackBtn">محدش جاوب</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Dialog -->
+  <div class="dialog-overlay" id="resetDialog" role="dialog" aria-modal="true">
+    <div class="dialog-box">
+      <h2>تبدأ لعبة جديدة؟</h2>
+      <p>كل الأسئلة هترجع مفتوحة تاني، ونقط الفريقين هترجع لصفر.</p>
+      <div class="card-footer">
+        <button type="button" class="btn-primary" id="confirmResetBtn">أيوه، ابدأ من الأول</button>
+        <button type="button" class="btn-secondary" id="cancelResetBtn">لأ، خلينا مكملين</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner Dialog -->
+  <div class="dialog-overlay" id="winnerDialog" role="dialog" aria-modal="true">
+    <div class="dialog-box">
+      <h2 id="winnerTitle">🏆 مبروك!</h2>
+      <p id="winnerSubtitle"></p>
+      <div class="final-scores">
+        <div class="final-score-card" id="finalCard1">
+          <div class="fs-name" id="finalName1"></div>
+          <div class="fs-num" id="finalScore1" style="color: var(--team1);"></div>
+        </div>
+        <div class="final-score-card" id="finalCard2">
+          <div class="fs-name" id="finalName2"></div>
+          <div class="fs-num" id="finalScore2" style="color: var(--team2);"></div>
+        </div>
+      </div>
+      <div class="card-footer"><button type="button" class="btn-primary" id="winnerNewRoundBtn">✨ راوند جديد (Gemini)</button><button type="button" class="btn-secondary" id="playAgainBtn">🔄 إعادة نفس الجولة</button></div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <div class="loading-title" id="loadingTitle">جاري تحضير راوند جديد...</div>
+    <div class="loading-sub">Gemini بيكتب 30 سؤال جديد + 5 أعلام جديدة</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 25 verified inline crisp SVG flags (100% offline, 5 per difficulty tier 100-500)
+    const FLAG_POOL = {
+      germany: {
+        tier: 100, a: "ألمانيا", note: "تلات شرائط أفقية: أسود، أحمر، وذهبي.",
+        svg: `<svg viewBox="0 0 5 3" xmlns="http://www.w3.org/2000/svg"><rect width="5" height="1" y="0" fill="#000000"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>`
+      },
+      japan: {
+        tier: 100, a: "اليابان", note: "الدائرة الحمراء بترمز للشمس.",
+        svg: `<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="600" fill="#FFFFFF"/><circle cx="450" cy="300" r="180" fill="#BC002D"/></svg>`
+      },
+      france: {
+        tier: 100, a: "فرنسا", note: "تلات شرائط رأسية: أزرق، أبيض، وأحمر.",
+        svg: `<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="2" x="0" fill="#0055A4"/><rect width="1" height="2" x="1" fill="#FFFFFF"/><rect width="1" height="2" x="2" fill="#EF4135"/></svg>`
+      },
+      italy: {
+        tier: 100, a: "إيطاليا", note: "تلات شرائط رأسية: أخضر، أبيض، وأحمر.",
+        svg: `<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="2" x="0" fill="#009246"/><rect width="1" height="2" x="1" fill="#FFFFFF"/><rect width="1" height="2" x="2" fill="#CE2B37"/></svg>`
+      },
+      netherlands: {
+        tier: 100, a: "هولندا", note: "تلات شرائط أفقية: أحمر، أبيض، وأزرق.",
+        svg: `<svg viewBox="0 0 9 6" xmlns="http://www.w3.org/2000/svg"><rect width="9" height="2" y="0" fill="#AE1C28"/><rect width="9" height="2" y="2" fill="#FFFFFF"/><rect width="9" height="2" y="4" fill="#21468B"/></svg>`
+      },
+      finland: {
+        tier: 200, a: "فنلندا", note: "الأبيض بيرمز للتلج، والأزرق للبحيرات والسما.",
+        svg: `<svg viewBox="0 0 18 11" xmlns="http://www.w3.org/2000/svg"><rect width="18" height="11" fill="#FFFFFF"/><rect x="5" width="3" height="11" fill="#003580"/><rect y="4" width="18" height="3" fill="#003580"/></svg>`
+      },
+      sweden: {
+        tier: 200, a: "السويد", note: "خلفية زرقاء بصليب نورديك أصفر ذهبي.",
+        svg: `<svg viewBox="0 0 16 10" xmlns="http://www.w3.org/2000/svg"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC00"/><rect y="4" width="16" height="2" fill="#FECC00"/></svg>`
+      },
+      switzerland: {
+        tier: 200, square: true, a: "سويسرا", note: "واحد من علمين اتنين بس في العالم شكلهم مربع.",
+        svg: `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" fill="#DA291C"/><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"/><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"/></svg>`
+      },
+      ukraine: {
+        tier: 200, a: "أوكرانيا", note: "الأزرق للسما والصفرة لحقول القمح.",
+        svg: `<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="3" height="1" y="0" fill="#005BBB"/><rect width="3" height="1" y="1" fill="#FFD500"/></svg>`
+      },
+      poland: {
+        tier: 200, a: "بولندا", note: "أبيض فوق وأحمر تحت.",
+        svg: `<svg viewBox="0 0 8 5" xmlns="http://www.w3.org/2000/svg"><rect width="8" height="2.5" y="0" fill="#FFFFFF"/><rect width="8" height="2.5" y="2.5" fill="#DC143C"/></svg>`
+      },
+      armenia: {
+        tier: 300, a: "أرمينيا", note: "تلات شرائط أفقية: أحمر، أزرق، وبرتقالي.",
+        svg: `<svg viewBox="0 0 6 3" xmlns="http://www.w3.org/2000/svg"><rect width="6" height="1" y="0" fill="#D90012"/><rect width="6" height="1" y="1" fill="#0033A0"/><rect width="6" height="1" y="2" fill="#F2A800"/></svg>`
+      },
+      estonia: {
+        tier: 300, a: "إستونيا", note: "أزرق فوق، أسود في النص، وأبيض تحت.",
+        svg: `<svg viewBox="0 0 33 21" xmlns="http://www.w3.org/2000/svg"><rect width="33" height="7" y="0" fill="#0072CE"/><rect width="33" height="7" y="7" fill="#000000"/><rect width="33" height="7" y="14" fill="#FFFFFF"/></svg>`
+      },
+      jamaica: {
+        tier: 300, a: "جامايكا", note: "العلم الوحيد في العالم لدولة مستقلة بدون أحمر أو أبيض أو أزرق.",
+        svg: `<svg viewBox="0 0 12 6" xmlns="http://www.w3.org/2000/svg"><rect width="12" height="6" fill="#009B3A"/><polygon points="0,0 6,3 0,6" fill="#000000"/><polygon points="12,0 6,3 12,6" fill="#000000"/><line x1="0" y1="0" x2="12" y2="6" stroke="#FED100" stroke-width="1"/><line x1="12" y1="0" x2="0" y2="6" stroke="#FED100" stroke-width="1"/></svg>`
+      },
+      greece: {
+        tier: 300, a: "اليونان", note: "9 شرائط زرقاء وبيضاء مع صليب أبيض في الزاوية.",
+        svg: `<svg viewBox="0 0 27 18" xmlns="http://www.w3.org/2000/svg"><rect width="27" height="18" fill="#0D5EAF"/><rect y="2" width="27" height="2" fill="#FFFFFF"/><rect y="6" width="27" height="2" fill="#FFFFFF"/><rect y="10" width="27" height="2" fill="#FFFFFF"/><rect y="14" width="27" height="2" fill="#FFFFFF"/><rect width="10" height="10" fill="#0D5EAF"/><rect x="4" width="2" height="10" fill="#FFFFFF"/><rect y="4" width="10" height="2" fill="#FFFFFF"/></svg>`
+      },
+      iceland: {
+        tier: 300, a: "آيسلندا", note: "الأزرق للبحر، الأبيض للتلج، والأحمر للبراكين.",
+        svg: `<svg viewBox="0 0 25 18" xmlns="http://www.w3.org/2000/svg"><rect width="25" height="18" fill="#02529C"/><rect x="7" width="4" height="18" fill="#FFFFFF"/><rect y="7" width="25" height="4" fill="#FFFFFF"/><rect x="8" width="2" height="18" fill="#DC1E35"/><rect y="8" width="25" height="2" fill="#DC1E35"/></svg>`
+      },
+      senegal: {
+        tier: 400, a: "السنغال", note: "دولة في غرب أفريقيا؛ أخضر وأصفر بنجمة خضراء وأحمر.",
+        svg: `<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="600" x="0" fill="#00853F"/><rect width="300" height="600" x="300" fill="#FDEF42"/><rect width="300" height="600" x="600" fill="#E31B23"/><polygon points="450,200 473,270 546,270 487,313 510,383 450,340 390,383 413,313 354,270 427,270" fill="#00853F"/></svg>`
+      },
+      botswana: {
+        tier: 400, a: "بوتسوانا", note: "دولة في جنوب أفريقيا؛ الأزرق بيرمز للمطر والمية.",
+        svg: `<svg viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="24" fill="#6DA9D2"/><rect width="36" height="6" y="9" fill="#FFFFFF"/><rect width="36" height="4" y="10" fill="#000000"/></svg>`
+      },
+      benin: {
+        tier: 400, a: "بنين", note: "دولة في غرب أفريقيا؛ أخضر رأسي وأصفر وأحمر.",
+        svg: `<svg viewBox="0 0 15 10" xmlns="http://www.w3.org/2000/svg"><rect width="6" height="10" fill="#008751"/><rect x="6" width="9" height="5" fill="#FCD116"/><rect x="6" y="5" width="9" height="5" fill="#E8112D"/></svg>`
+      },
+      gabon: {
+        tier: 400, a: "الجابون", note: "تلات شرائط أفقية: أخضر، أصفر، وأزرق.",
+        svg: `<svg viewBox="0 0 4 3" xmlns="http://www.w3.org/2000/svg"><rect width="4" height="1" y="0" fill="#009E60"/><rect width="4" height="1" y="1" fill="#FCD116"/><rect width="4" height="1" y="2" fill="#3A75C4"/></svg>`
+      },
+      madagascar: {
+        tier: 400, a: "مدغشقر", note: "شريط أبيض رأسي على الشمال وأحمر وأخضر على اليمين.",
+        svg: `<svg viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="2" x="0" fill="#FFFFFF"/><rect width="2" height="1" x="1" y="0" fill="#FC3D32"/><rect width="2" height="1" x="1" y="1" fill="#007E3A"/></svg>`
+      },
+      laos: {
+        tier: 500, a: "لاوس", note: "دولة في جنوب شرق آسيا؛ الدايرة البيضاء بترمز للقمر الكامل.",
+        svg: `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="400" fill="#CE1126"/><rect y="100" width="600" height="200" fill="#002868"/><circle cx="300" cy="200" r="80" fill="#FFFFFF"/></svg>`
+      },
+      suriname: {
+        tier: 500, a: "سورينام", note: "أصغر دولة مستقلة في أمريكا الجنوبية.",
+        svg: `<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="600" fill="#377E3F"/><rect y="120" width="900" height="360" fill="#FFFFFF"/><rect y="180" width="900" height="240" fill="#B40A2D"/><polygon points="450,192 475,269 556,269 491,316 516,393 450,346 384,393 409,316 344,269 425,269" fill="#ECC81D"/></svg>`
+      },
+      saint_lucia: {
+        tier: 500, a: "سانت لوسيا", note: "جزيرة في البحر الكاريبي؛ المثلثات بترمز لجبلين بركانيين.",
+        svg: `<svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="600" fill="#66CCFF"/><polygon points="600,54 400,546 800,546" fill="#FFFFFF"/><polygon points="600,126 427,546 773,546" fill="#000000"/><polygon points="600,300 400,546 800,546" fill="#FCD116"/></svg>`
+      },
+      seychelles: {
+        tier: 500, a: "سيشل", note: "دولة جزرية في المحيط الهندي، علمها عبارة عن 5 أشعة مائلة.",
+        svg: `<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="300" fill="#003F87"/><polygon points="0,300 200,0 400,0" fill="#FCD856"/><polygon points="0,300 400,0 600,0 600,100" fill="#D62828"/><polygon points="0,300 600,100 600,200" fill="#FFFFFF"/><polygon points="0,300 600,200 600,300" fill="#007A3D"/></svg>`
+      },
+      mauritius: {
+        tier: 500, a: "موريشيوس", note: "أربع شرائط أفقية متساوية: أحمر، أزرق، أصفر، وأخضر.",
+        svg: `<svg viewBox="0 0 6 4" xmlns="http://www.w3.org/2000/svg"><rect width="6" height="1" y="0" fill="#EA2839"/><rect width="6" height="1" y="1" fill="#1A206D"/><rect width="6" height="1" y="2" fill="#FFD500"/><rect width="6" height="1" y="3" fill="#00A551"/></svg>`
+      }
+    };
+    const FLAG_SVGS = FLAG_POOL;
+
+    const CATEGORIES = [
+      {
+        id: "movies",
+        title: "أفلام مصرية",
+        emoji: "🎬",
+        questions: [
+          {
+            score: 100,
+            q: "في فيلم «صعيدي في الجامعة الأمريكية» (1998)، مين الفنان اللي لعب دور «خلف الدهشوري خلف»؟",
+            a: "محمد هنيدي",
+            note: "الفيلم ده كان نقطة انطلاقة جيل كامل من نجوم الكوميديا في مصر."
+          },
+          {
+            score: 200,
+            q: "في فيلم «تيتو» (2004) بطولة أحمد السقا، إيه اسم العقيد وضابط الشرطة الفاسد اللي لعب دوره خالد صالح؟",
+            a: "رفعت السكري",
+            note: "الفيلم من إخراج طارق العريان، وكان من أشهر أدوار خالد صالح."
+          },
+          {
+            score: 300,
+            q: "فيلم «الأرض» (1970) من إخراج يوسف شاهين وبطولة محمود المليجي، كان مأخوذ عن رواية بنفس الاسم للكاتب المصري مين؟",
+            a: "عبد الرحمن الشرقاوي",
+            note: "اختير تاني أفضل فيلم في تاريخ السينما المصرية في استفتاء النقاد سنة 1996."
+          },
+          {
+            score: 400,
+            q: "مين المخرج المصري اللي أخرج أفلام «كباريه» (2008) و«الفرح» (2009) و«ساعة ونص» (2012)؟",
+            a: "سامح عبد العزيز",
+            note: "كلها من تأليف السيناريست أحمد عبد الله."
+          },
+          {
+            score: 500,
+            q: "فيلم «باب الحديد» (1958) من إخراج وتمثيل يوسف شاهين، مين اللي كتب قصة وسيناريو الفيلم؟",
+            a: "عبد الحي أديب",
+            note: "وشارك في الحوار الكاتب محمد أبو يوسف."
+          }
+        ]
+      },
+      {
+        id: "sports",
+        title: "رياضة",
+        emoji: "⚽",
+        questions: [
+          {
+            score: 100,
+            q: "كام عدد الأشواط (الأرباع) في ماتش كرة السلة الرسمي؟",
+            a: "4 أشواط",
+            note: "كل شوط 10 دقائق في نظام FIBA و12 دقيقة في الـNBA."
+          },
+          {
+            score: 200,
+            q: "مين اللاعب المصري اللي كسب جايزة أفضل لاعب في أفريقيا مرتين ورا بعض سنتي 2017 و2018؟",
+            a: "محمد صلاح",
+            note: "كسبها من الاتحاد الأفريقي لكرة القدم (CAF)."
+          },
+          {
+            score: 300,
+            q: "في نهائي دوري أبطال أفريقيا 2006 بين الأهلي والصفاقسي في رادس، مين اللي سجل هدف الفوز القاتل للأهلي؟",
+            a: "محمد أبو تريكة",
+            note: "في الوقت بدل الضائع عشان الأهلي يكسب 1–0 في تونس."
+          },
+          {
+            score: 400,
+            q: "مين هو الحارس المصري اللي كسب جايزة أفضل حارس مرمى في بطولة كأس أمم أفريقيا 3 مرات متتالية (2006، 2008، 2010)؟",
+            a: "عصام الحضري",
+            note: "الملقب بـ«السد العالي»، وأكبر لاعب سناً يشارك في تاريخ أمم أفريقيا وكأس العالم 2018."
+          },
+          {
+            score: 500,
+            q: "في أولمبياد طوكيو 2020 (اتلعبت صيف 2021)، مين البطلة المصرية اللي كسبت أول ميدالية ذهبية نسائية في تاريخ مصر الأولمبي، وفي أنهي رياضة؟",
+            a: "فريال أشرف (الكاراتيه)",
+            note: "فازت في الكوميتيه سيدات وزن فوق 61 كجم بعد ما كسبت بطلة أذربيجان 2–0 في النهائي."
+          }
+        ]
+      },
+      {
+        id: "flags",
+        title: "أعلام دول",
+        emoji: "🚩",
+        questions: [
+          {
+            score: 100,
+            q: "علم أنهي دولة ده؟",
+            a: "ألمانيا",
+            flag: "germany",
+            note: "تلات شرائط أفقية: أسود، أحمر، وذهبي."
+          },
+          {
+            score: 200,
+            q: "علم أنهي دولة ده؟",
+            a: "فنلندا",
+            flag: "finland",
+            note: "الأبيض بيرمز للتلج، والأزرق للبحيرات والسما."
+          },
+          {
+            score: 300,
+            q: "علم أنهي دولة ده؟",
+            a: "أرمينيا",
+            flag: "armenia",
+            note: "تلات شرائط أفقية: أحمر، أزرق، وبرتقالي."
+          },
+          {
+            score: 400,
+            q: "علم أنهي دولة ده؟",
+            a: "السنغال",
+            flag: "senegal",
+            note: "دولة في غرب أفريقيا؛ أخضر وأصفر بنجمة خضراء في النص وأحمر."
+          },
+          {
+            score: 500,
+            q: "علم أنهي دولة ده؟",
+            a: "لاوس",
+            flag: "laos",
+            note: "دولة في جنوب شرق آسيا؛ الدايرة البيضاء بترمز للقمر الكامل فوق نهر ميكونج."
+          }
+        ]
+      },
+      {
+        id: "songs",
+        title: "أغاني مصرية",
+        emoji: "🎵",
+        questions: [
+          {
+            score: 100,
+            q: "مين المطرب المصري اللي غنى أغنية «يا بنت السلطان»؟",
+            a: "أحمد عدوية",
+            note: "من أشهر أغاني الطرب الشعبي المصري في السبعينات."
+          },
+          {
+            score: 200,
+            q: "مين المطربة المصرية اللي غنت «مشاعر» و«كدابين» و«آه يا ليل»؟",
+            a: "شيرين عبد الوهاب",
+            note: "واحدة من أبرز أصوات البوب المصري المعاصر."
+          },
+          {
+            score: 300,
+            q: "مين الملحن المصري اللي لحّن أغنية «بلاش عتاب» لعبد الحليم حافظ من فيلم «معبودة الجماهير»؟",
+            a: "كمال الطويل",
+            note: "الأغنية من كلمات مرسي جميل عزيز، وكانت آخر تعاون لحني بينه وبين عبد الحليم."
+          },
+          {
+            score: 400,
+            q: "مين الشاعر المصري اللي كتب كلمات أغنية «سيرة الحب» لأم كلثوم سنة 1964؟",
+            a: "مرسي جميل عزيز",
+            note: "كانت من ألحان بليغ حمدي، واتقدمت لأول مرة على مسرح قصر النيل."
+          },
+          {
+            score: 500,
+            q: "مين الملحن المصري الكبير اللي لحّن أغنية «رباعيات الخيام» لأم كلثوم سنة 1950؟",
+            a: "رياض السنباطي",
+            note: "من أشعار عمر الخيام وترجمة الشاعر المصري أحمد رامي."
+          }
+        ]
+      },
+      {
+        id: "general",
+        title: "معلومات عامة",
+        emoji: "🌍",
+        questions: [
+          {
+            score: 100,
+            q: "إيه هو أسرع حيوان بري على وجه الأرض؟",
+            a: "الفهد (الشيتا)",
+            note: "بيوصل لسرعة أكتر من 100 كم/ساعة لمسافات قصيرة."
+          },
+          {
+            score: 200,
+            q: "كام عدد أيام السنة الكبيسة؟",
+            a: "366 يوم",
+            note: "شهر فبراير بيبقى 29 يوم بدل 28."
+          },
+          {
+            score: 300,
+            q: "إيه هي الدولة الوحيدة في العالم اللي علمها مش مستطيل ولا مربع (عبارة عن مثلثين فوق بعض)؟",
+            a: "نيبال",
+            note: "المثلثين بيرمزوا لجبال الهيمالايا."
+          },
+          {
+            score: 400,
+            q: "إيه هو العنصر الكيميائي اللي رمزه Ag في الجدول الدوري؟",
+            a: "الفضة",
+            note: "الرمز جاي من الاسم اللاتيني Argentum."
+          },
+          {
+            score: 500,
+            q: "إيه هي الدولة اللي فيها أكبر عدد من المناطق الزمنية (Time Zones) في العالم لما نحسب أقاليمها الخارجية؟",
+            a: "فرنسا (12 منطقة زمنية)",
+            note: "أكتر من روسيا والولايات المتحدة (11 منطقة زمنية لكل واحدة)."
+          }
+        ]
+      },
+      {
+        id: "history",
+        title: "تاريخ حديث",
+        emoji: "📜",
+        questions: [
+          {
+            score: 100,
+            q: "في سنة كام قامت ثورة 23 يوليو في مصر؟",
+            a: "1952",
+            note: "قادها تنظيم الضباط الأحرار."
+          },
+          {
+            score: 200,
+            q: "في أنهي سنة اتفتحت قناة السويس للملاحة لأول مرة؟",
+            a: "1869",
+            note: "يوم 17 نوفمبر 1869 في عهد الخديوي إسماعيل."
+          },
+          {
+            score: 300,
+            q: "مين كان أول رئيس لجمهورية مصر بعد إلغاء الملكية في يونيو 1953؟",
+            a: "اللواء محمد نجيب",
+            note: "تولى الرئاسة من يونيو 1953 لحد نوفمبر 1954."
+          },
+          {
+            score: 400,
+            q: "في أنهي سنة اتأسست منظمة الأمم المتحدة؟",
+            a: "1945",
+            note: "بعد نهاية الحرب العالمية التانية، وتحديداً يوم 24 أكتوبر 1945."
+          },
+          {
+            score: 500,
+            q: "مين كان آخر شاه لإيران قبل ما تسقط الملكية في الثورة الإسلامية سنة 1979؟",
+            a: "محمد رضا بهلوي",
+            note: "حكم من 1941 لحد 1979 وتوفي في المنفى بمصر سنة 1980."
+          }
+        ]
+      },
+      {
+        id: "who",
+        title: "أنا مين؟",
+        emoji: "🕵️",
+        questions: [
+          {
+            score: 100,
+            q: "ممثل مصري كبير، لقبي «الزعيم»، ومن أشهر أفلامي «الإرهاب والكباب» و«طيور الظلام». أنا مين؟",
+            a: "عادل إمام",
+            note: "مسيرته الفنية امتدت لأكتر من 6 عقود."
+          },
+          {
+            score: 200,
+            q: "عالم فيزياء ألماني عبقري، صاحب النظرية النسبية ومعادلة الطاقة الشهيرة E = mc². أنا مين؟",
+            a: "ألبرت أينشتاين",
+            note: "كسب جايزة نوبل في الفيزياء سنة 1921 عن التأثير الكهروضوئي."
+          },
+          {
+            score: 300,
+            q: "شاعر مصري كبير، لقبي «أمير الشعراء»، وكتبت قصيدة «نهج البردة» ومسرحية «مصرع كليوباترا». أنا مين؟",
+            a: "أحمد شوقي",
+            note: "من أعظم شعراء العربية في العصر الحديث."
+          },
+          {
+            score: 400,
+            q: "مهندس معماري مصري عالمي، اشتهرت بالعمارة البيئية والبناء بالطوب اللبن وتصميم قرية القرنة بالأقصر، ولُقّبت بصاحب «عمارة الفقراء». أنا مين؟",
+            a: "حسن فتحي",
+            note: "أحد أبرز رواد العمارة المستدامة في القرن العشرين."
+          },
+          {
+            score: 500,
+            q: "قائدة وطنية مصرية من رواد الحركة النسائية، أسست الاتحاد النسائي المصري في مارس 1923، وخلعت البرقع علانية في محطة مصر بعد رجوعي من مؤتمر روما. أنا مين؟",
+            a: "هدى شعراوي",
+            note: "أسست كمان مجلة «الإجيبسيان» بالفرنسية سنة 1925."
+          }
+        ]
+      }
+    ];
+
+    const SCORES = [100, 200, 300, 400, 500];
+    const TOTAL_QUESTIONS = CATEGORIES.length * SCORES.length;
+
+    const state = {
+      roundNumber: 1,
+      scores: { 1: 0, 2: 0 },
+      currentTurn: 1, // 1 = Red, 2 = Blue
+      answered: {}, // key => { team: 0|1|2, result: "none"|"right"|"wrong" }
+      activeCard: null,
+      isFlipped: false,
+      soundOn: true,
+      usedQuestions: [],
+      usedFlags: ["germany", "finland", "armenia", "senegal", "laos"],
+      isGenerating: false
+    };
+
+    function applyTurnTheme() {
+      document.body.classList.toggle("turn-team1", state.currentTurn === 1);
+      document.body.classList.toggle("turn-team2", state.currentTurn === 2);
+      const tName = getTeamName(state.currentTurn);
+      turnPill.textContent = `الدور: ${tName}`;
+      modalTurnFront.textContent = `دور: ${tName}`;
+      modalTurnBack.textContent = `دور: ${tName}`;
+    }
+
+    function switchTurn(silent = false) {
+      state.currentTurn = state.currentTurn === 1 ? 2 : 1;
+      applyTurnTheme();
+      syncTopScoreboard();
+      if (!silent) showToast(`الدور دلوقتي على ${getTeamName(state.currentTurn)}!`);
+    }
+
+    // Web Audio API synthesized sound effects
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!state.soundOn) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", vol = 0.08, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function sfxFlipOpen() {
+      playTone(320, 0.14, "triangle", 0.07, 0);
+      playTone(540, 0.18, "triangle", 0.06, 0.07);
+    }
+
+    function sfxReveal() {
+      playTone(440, 0.16, "sine", 0.08, 0);
+      playTone(659.25, 0.24, "sine", 0.08, 0.09);
+    }
+
+    function sfxPoint() {
+      playTone(523.25, 0.14, "triangle", 0.09, 0);
+      playTone(659.25, 0.14, "triangle", 0.09, 0.08);
+      playTone(783.99, 0.28, "triangle", 0.1, 0.16);
+    }
+
+    function sfxWrong() {
+      playTone(210, 0.16, "sawtooth", 0.06, 0);
+      playTone(155, 0.28, "sawtooth", 0.06, 0.11);
+    }
+
+    function sfxWinner() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        playTone(f, 0.32, "triangle", 0.09, i * 0.11);
+      });
+    }
+
+    // Elements
+    const boardEl = document.getElementById("gameBoard");
+    const score1El = document.getElementById("scoreTeam1");
+    const score2El = document.getElementById("scoreTeam2");
+    const name1Input = document.getElementById("nameTeam1");
+    const name2Input = document.getElementById("nameTeam2");
+    const btnAdd1 = document.getElementById("btnAddTeam1");
+    const btnAdd2 = document.getElementById("btnAddTeam2");
+    const val1El = document.getElementById("valTeam1");
+    const val2El = document.getElementById("valTeam2");
+    const panel1 = document.getElementById("panelTeam1");
+    const panel2 = document.getElementById("panelTeam2");
+    const progressPill = document.getElementById("progressPill");
+    const brandTitle = document.getElementById("brandTitle");
+    const newRoundBtn = document.getElementById("newRoundBtn");
+    const winnerNewRoundBtn = document.getElementById("winnerNewRoundBtn");
+    const loadingOverlay = document.getElementById("loadingOverlay");
+    const loadingTitle = document.getElementById("loadingTitle");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const questionModal = document.getElementById("questionModal");
+    const cardFlipper = document.getElementById("cardFlipper");
+    const modalCatFront = document.getElementById("modalCategoryFront");
+    const modalScoreFront = document.getElementById("modalScoreFront");
+    const modalCatBack = document.getElementById("modalCategoryBack");
+    const modalScoreBack = document.getElementById("modalScoreBack");
+    const modalFlagContainer = document.getElementById("modalFlagContainer");
+    const modalQuestionText = document.getElementById("modalQuestionText");
+    const modalAnswerText = document.getElementById("modalAnswerText");
+    const modalAnswerNote = document.getElementById("modalAnswerNote");
+    const revealAnswerBtn = document.getElementById("revealAnswerBtn");
+    const flipBackBtn = document.getElementById("flipBackBtn");
+    const closeNoPointFrontBtn = document.getElementById("closeNoPointFrontBtn");
+    const closeNoPointBackBtn = document.getElementById("closeNoPointBackBtn");
+    const turnPill = document.getElementById("turnPill");
+    const switchTurnBtn = document.getElementById("switchTurnBtn");
+    const modalTurnFront = document.getElementById("modalTurnFront");
+    const modalTurnBack = document.getElementById("modalTurnBack");
+    const answerRightBtn = document.getElementById("answerRightBtn");
+    const answerWrongBtn = document.getElementById("answerWrongBtn");
+
+    const resetDialog = document.getElementById("resetDialog");
+    const confirmResetBtn = document.getElementById("confirmResetBtn");
+    const cancelResetBtn = document.getElementById("cancelResetBtn");
+
+    const winnerDialog = document.getElementById("winnerDialog");
+    const winnerTitle = document.getElementById("winnerTitle");
+    const winnerSubtitle = document.getElementById("winnerSubtitle");
+    const finalCard1 = document.getElementById("finalCard1");
+    const finalCard2 = document.getElementById("finalCard2");
+    const finalName1 = document.getElementById("finalName1");
+    const finalName2 = document.getElementById("finalName2");
+    const finalScore1 = document.getElementById("finalScore1");
+    const finalScore2 = document.getElementById("finalScore2");
+    const playAgainBtn = document.getElementById("playAgainBtn");
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function getTeamName(num) {
+      const val = (num === 1 ? name1Input.value : name2Input.value).trim();
+      return val || (num === 1 ? "الفريق الأول" : "الفريق التاني");
+    }
+
+    function renderBoard() {
+      boardEl.innerHTML = "";
+
+      CATEGORIES.forEach((cat) => {
+        const header = document.createElement("div");
+        header.className = "cat-header";
+        header.innerHTML = `<span class="cat-emoji">${cat.emoji}</span><span class="cat-name">${cat.title}</span>`;
+        boardEl.appendChild(header);
+      });
+
+      SCORES.forEach((score) => {
+        CATEGORIES.forEach((cat) => {
+          const key = `${cat.id}_${score}`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-cell";
+          const rec = state.answered[key];
+
+          if (rec !== undefined) {
+            btn.classList.add("answered");
+            btn.disabled = true;
+            if (rec.result === "right") {
+              btn.classList.add(rec.team === 1 ? "won-team1" : "won-team2");
+              btn.innerHTML = `<span class="answered-badge">✓ ${getTeamName(rec.team)}</span>`;
+            } else if (rec.result === "wrong") {
+              btn.classList.add(rec.team === 1 ? "wrong-team1" : "wrong-team2");
+              btn.innerHTML = `<span class="answered-badge">✕ ${getTeamName(rec.team)}</span>`;
+            } else {
+              btn.innerHTML = `<span class="answered-badge">—</span>`;
+            }
+          } else {
+            btn.textContent = score;
+            btn.setAttribute("aria-label", `${cat.title} ${score} نقطة`);
+            btn.addEventListener("click", () => openQuestion(cat, score));
+          }
+
+          boardEl.appendChild(btn);
+        });
+      });
+
+      const answeredCount = Object.keys(state.answered).length;
+      progressPill.textContent = `${answeredCount} / ${TOTAL_QUESTIONS}`;
+    }
+
+    function syncTopScoreboard() {
+      score1El.textContent = state.scores[1];
+      score2El.textContent = state.scores[2];
+
+      const hasOpen = Boolean(state.activeCard);
+      btnAdd1.disabled = !hasOpen || state.currentTurn !== 1;
+      btnAdd2.disabled = !hasOpen || state.currentTurn !== 2;
+      val1El.textContent = hasOpen && state.currentTurn === 1 ? state.activeCard.score : "";
+      val2El.textContent = hasOpen && state.currentTurn === 2 ? state.activeCard.score : "";
+
+      if (hasOpen) {
+        const tName = getTeamName(state.currentTurn);
+        answerRightBtn.textContent = `✅ صح (+${state.activeCard.score} لـ ${tName})`;
+        answerWrongBtn.textContent = `❌ غلط (-${state.activeCard.score} من ${tName})`;
+      }
+      applyTurnTheme();
+    }
+
+    function openQuestion(cat, score) {
+      const qObj = cat.questions.find((item) => item.score === score);
+      if (!qObj) return;
+
+      state.activeCard = {
+        catId: cat.id,
+        catTitle: cat.title,
+        emoji: cat.emoji,
+        score: qObj.score,
+        q: qObj.q,
+        a: qObj.a,
+        note: qObj.note || "",
+        flag: qObj.flag || null
+      };
+      state.isFlipped = false;
+
+      cardFlipper.classList.remove("flipped");
+      cardFlipper.style.animation = "none";
+      void cardFlipper.offsetWidth;
+      cardFlipper.style.animation = "";
+
+      modalCatFront.textContent = `${cat.emoji} ${cat.title}`;
+      modalScoreFront.textContent = `${score} نقطة`;
+      modalCatBack.textContent = `${cat.emoji} ${cat.title}`;
+      modalScoreBack.textContent = `${score} نقطة`;
+
+      if (qObj.flag && FLAG_POOL[qObj.flag]) {
+        const f = FLAG_POOL[qObj.flag];
+        modalFlagContainer.classList.toggle("square-flag", Boolean(f.square));
+        modalFlagContainer.innerHTML = f.svg;
+        modalFlagContainer.style.display = "block";
+      } else {
+        modalFlagContainer.classList.remove("square-flag");
+        modalFlagContainer.innerHTML = "";
+        modalFlagContainer.style.display = "none";
+      }
+
+      modalQuestionText.textContent = qObj.q;
+      modalAnswerText.textContent = qObj.a;
+
+      if (qObj.note) {
+        modalAnswerNote.textContent = qObj.note;
+        modalAnswerNote.style.display = "block";
+      } else {
+        modalAnswerNote.style.display = "none";
+      }
+
+      syncTopScoreboard();
+      questionModal.classList.add("open");
+      sfxFlipOpen();
+    }
+
+    function flipToAnswer() {
+      if (!state.activeCard) return;
+      state.isFlipped = true;
+      cardFlipper.classList.add("flipped");
+      sfxReveal();
+    }
+
+    function flipToQuestion() {
+      if (!state.activeCard) return;
+      state.isFlipped = false;
+      cardFlipper.classList.remove("flipped");
+      sfxFlipOpen();
+    }
+
+    function resolveQuestion(result = "none") {
+      if (!state.activeCard) return;
+      const { catId, score } = state.activeCard;
+      const key = `${catId}_${score}`;
+      const team = state.currentTurn;
+      const panel = team === 1 ? panel1 : panel2;
+
+      if (result === "right") {
+        state.scores[team] += score;
+        state.answered[key] = { team, result: "right" };
+        sfxPoint();
+        panel.classList.remove("active-flash");
+        void panel.offsetWidth;
+        panel.classList.add("active-flash");
+        setTimeout(() => panel.classList.remove("active-flash"), 700);
+        showToast(`+${score} نقطة لـ ${getTeamName(team)}!`);
+      } else if (result === "wrong") {
+        state.scores[team] -= score;
+        state.answered[key] = { team, result: "wrong" };
+        sfxWrong();
+        panel.classList.remove("wrong-flash");
+        void panel.offsetWidth;
+        panel.classList.add("wrong-flash");
+        setTimeout(() => panel.classList.remove("wrong-flash"), 700);
+        showToast(`-${score} نقطة من ${getTeamName(team)}!`);
+      } else {
+        state.answered[key] = { team: 0, result: "none" };
+        showToast("اتقفل السؤال.");
+      }
+
+      state.activeCard = null;
+      state.isFlipped = false;
+      questionModal.classList.remove("open");
+
+      if (Object.keys(state.answered).length === TOTAL_QUESTIONS) {
+        syncTopScoreboard();
+        renderBoard();
+        setTimeout(showWinnerDialog, 450);
+      } else {
+        switchTurn(true);
+        renderBoard();
+      }
+    }
+
+    function showWinnerDialog() {
+      const s1 = state.scores[1];
+      const s2 = state.scores[2];
+      const n1 = getTeamName(1);
+      const n2 = getTeamName(2);
+
+      finalName1.textContent = n1;
+      finalName2.textContent = n2;
+      finalScore1.textContent = s1;
+      finalScore2.textContent = s2;
+      finalCard1.classList.remove("winner");
+      finalCard2.classList.remove("winner");
+
+      if (s1 > s2) {
+        winnerTitle.textContent = `🏆 مبروك لـ ${n1}!`;
+        winnerSubtitle.textContent = `كسبوا بفارق ${s1 - s2} نقطة. لعبة جامدة!`;
+        finalCard1.classList.add("winner");
+      } else if (s2 > s1) {
+        winnerTitle.textContent = `🏆 مبروك لـ ${n2}!`;
+        winnerSubtitle.textContent = `كسبوا بفارق ${s2 - s1} نقطة. لعبة جامدة!`;
+        finalCard2.classList.add("winner");
+      } else {
+        winnerTitle.textContent = "🤝 تعادل!";
+        winnerSubtitle.textContent = `الفريقين جابوا نفس المجموع (${s1} نقطة).`;
+        finalCard1.classList.add("winner");
+        finalCard2.classList.add("winner");
+      }
+
+      winnerDialog.classList.add("open");
+      sfxWinner();
+    }
+
+    function recordCurrentQuestionsAsUsed() {
+      CATEGORIES.forEach((cat) => {
+        if (cat.id === "flags") return;
+        cat.questions.forEach((item) => {
+          const entry = `${item.a} (${cat.id})`;
+          if (!state.usedQuestions.includes(entry)) {
+            state.usedQuestions.push(entry);
+          }
+        });
+      });
+    }
+
+    function pickFreshFlagQuestions() {
+      return SCORES.map((tier) => {
+        let candidates = Object.keys(FLAG_POOL).filter(
+          (key) => FLAG_POOL[key].tier === tier && !state.usedFlags.includes(key)
+        );
+        if (candidates.length === 0) {
+          // Reset only this tier's used flags once all 5 have been played
+          state.usedFlags = state.usedFlags.filter((k) => FLAG_POOL[k].tier !== tier);
+          candidates = Object.keys(FLAG_POOL).filter((key) => FLAG_POOL[key].tier === tier);
+        }
+        const chosenKey = candidates[Math.floor(Math.random() * candidates.length)];
+        state.usedFlags.push(chosenKey);
+        const flagObj = FLAG_POOL[chosenKey];
+        return {
+          score: tier,
+          q: "علم أنهي دولة ده؟",
+          a: flagObj.a,
+          flag: chosenKey,
+          note: flagObj.note
+        };
+      });
+    }
+
+    async function generateNewRound() {
+      if (state.isGenerating) return;
+      state.isGenerating = true;
+      newRoundBtn.disabled = true;
+      winnerNewRoundBtn.disabled = true;
+      const nextRound = state.roundNumber + 1;
+      loadingTitle.textContent = `جاري تحضير Round ${nextRound}...`;
+      loadingOverlay.classList.add("open");
+
+      recordCurrentQuestionsAsUsed();
+
+      try {
+        const res = await fetch("/api/generate-round", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            roundNumber: nextRound,
+            usedQuestions: state.usedQuestions.slice(-180)
+          })
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || `HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        if (!Array.isArray(data.categories) || data.categories.length !== 6) {
+          throw new Error("Invalid response format");
+        }
+
+        // Apply new questions to the 6 text categories
+        data.categories.forEach((incoming) => {
+          const target = CATEGORIES.find((c) => c.id === incoming.id);
+          if (target && Array.isArray(incoming.questions)) {
+            target.questions = incoming.questions;
+          }
+        });
+
+        // Pick 5 fresh inline SVG flags from our verified pool
+        const flagsCat = CATEGORIES.find((c) => c.id === "flags");
+        if (flagsCat) {
+          flagsCat.questions = pickFreshFlagQuestions();
+        }
+
+        state.roundNumber = nextRound;
+        document.title = `جيبوردي مصر — Round ${nextRound}`;
+        brandTitle.textContent = `جيبوردي مصر — Round ${nextRound}`;
+        resetGame();
+        showToast(`✨ بدأ Round ${nextRound} بأسئلة جديدة!`);
+      } catch (err) {
+        console.error("Failed to generate new round:", err);
+        showToast("تعذر توليد أسئلة جديدة. اتأكد إن api/generate-round.js و GEMINI_API_KEY متظبطين على Vercel.");
+      } finally {
+        state.isGenerating = false;
+        newRoundBtn.disabled = false;
+        winnerNewRoundBtn.disabled = false;
+        loadingOverlay.classList.remove("open");
+      }
+    }
+
+    function resetGame() {
+      state.scores = { 1: 0, 2: 0 };
+      state.currentTurn = 1;
+      state.answered = {};
+      state.activeCard = null;
+      state.isFlipped = false;
+      questionModal.classList.remove("open");
+      resetDialog.classList.remove("open");
+      winnerDialog.classList.remove("open");
+      syncTopScoreboard();
+      renderBoard();
+      showToast("بدأت لعبة جديدة!");
+    }
+
+    revealAnswerBtn.addEventListener("click", flipToAnswer);
+    flipBackBtn.addEventListener("click", flipToQuestion);
+    closeNoPointFrontBtn.addEventListener("click", () => resolveQuestion("none"));
+    closeNoPointBackBtn.addEventListener("click", () => resolveQuestion("none"));
+
+    btnAdd1.addEventListener("click", () => { if (state.currentTurn === 1) resolveQuestion("right"); });
+    btnAdd2.addEventListener("click", () => { if (state.currentTurn === 2) resolveQuestion("right"); });
+    answerRightBtn.addEventListener("click", () => resolveQuestion("right"));
+    answerWrongBtn.addEventListener("click", () => resolveQuestion("wrong"));
+    switchTurnBtn.addEventListener("click", () => switchTurn(false));
+
+    name1Input.addEventListener("input", () => {
+      syncTopScoreboard();
+      renderBoard();
+    });
+    name2Input.addEventListener("input", () => {
+      syncTopScoreboard();
+      renderBoard();
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      soundToggleBtn.textContent = state.soundOn ? "🔊 صوت" : "🔇 مكتوم";
+    });
+
+    resetBtn.addEventListener("click", () => resetDialog.classList.add("open"));
+    cancelResetBtn.addEventListener("click", () => resetDialog.classList.remove("open"));
+    confirmResetBtn.addEventListener("click", resetGame);
+    playAgainBtn.addEventListener("click", resetGame);
+    newRoundBtn.addEventListener("click", generateNewRound);
+    winnerNewRoundBtn.addEventListener("click", generateNewRound);
+
+    document.addEventListener("keydown", (e) => {
+      if (!state.activeCard) return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        if (!state.isFlipped) flipToAnswer();
+        else flipToQuestion();
+      } else if (e.key === "Escape") {
+        resolveQuestion("none");
+      }
+    });
+
+    syncTopScoreboard();
+    renderBoard();
+  </script>
 </body>
 </html>
