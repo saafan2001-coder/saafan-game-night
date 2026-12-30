@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,195 +7,172 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
       background:
-        radial-gradient(circle at 10% 20%, rgba(255, 94, 98, 0.14), transparent 35%),
-        radial-gradient(circle at 90% 10%, rgba(123, 97, 255, 0.16), transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(255, 184, 0, 0.14), transparent 40%),
+        radial-gradient(circle at 12% 16%, rgba(255, 94, 98, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(123, 97, 255, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(255, 184, 0, 0.16), transparent 44%),
         #fffaf5;
     }
-    .font-arabic {
-      font-family: 'Cairo', sans-serif;
-    }
-    .card-hover {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-    }
-    .card-hover:hover {
-      transform: translateY(-6px);
-    }
+    .font-arabic { font-family: 'Cairo', sans-serif; }
   </style>
 </head>
 <body class="min-h-screen text-[#282240] flex flex-col">
 
-  <!-- Top Bar -->
-  <header class="w-full max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FF5E62] via-[#FFB800] to-[#7B61FF] flex items-center justify-center text-white text-xl shadow-md">
-        🎉
-      </div>
-      <div>
-        <h1 class="font-extrabold text-lg sm:text-xl leading-tight">
-          Saafan's <span class="text-[#FF5E62]">Game night</span>
-        </h1>
-        <p class="font-arabic text-xs font-bold text-[#7B61FF]">ليلة الألعاب</p>
-      </div>
+  <!-- HUB HEADER -->
+  <header class="w-full max-w-6xl mx-auto px-6 pt-8 pb-4 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7B61FF]/10 text-[#7B61FF] text-xs font-extrabold uppercase tracking-wider mb-2">
+        Party Game Hub
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight">
+        Saafan's <span class="text-[#FF5E62]">Game</span> night
+      </h1>
     </div>
-    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#FFB800]/40 text-xs font-bold text-[#585070] shadow-sm">
-      ✨ Game Hub
-    </span>
+    <button type="button" id="hubBtn" class="hidden px-4 py-2 rounded-full bg-white border border-[#282240]/15 text-xs font-extrabold text-[#282240] shadow-sm hover:bg-[#f5f3ff] transition">
+      ← All Games
+    </button>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-6 pt-8 pb-16 flex flex-col items-center">
-    <div class="text-center max-w-2xl mb-12">
-      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-3">
-        Pick a game &amp;
-        <span class="inline-block pb-2 leading-relaxed text-transparent bg-clip-text bg-gradient-to-r from-[#FF5E62] via-[#FFB800] to-[#7B61FF]">
-          let's play!
-        </span>
-      </h2>
-      <p class="text-[#585070] text-sm sm:text-base leading-relaxed">
-        One link for every hangout. Tap a game below to jump right in from your phone or TV.
-      </p>
-    </div>
+  <!-- GAMES NIGHT HUB SCREEN -->
+  <main id="hubScreen" class="flex-1 w-full max-w-6xl mx-auto px-6 py-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
 
-    <!-- Games Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
-
-      <!-- Game 1: Who is the most likely to... (LIVE) -->
-      <a
-        href="https://who-is-most-likely-8sn8j9uvb-saafan2001-coders-projects.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="card-hover group bg-white rounded-[2rem] p-7 border-2 border-[#FF5E62]/15 shadow-[0_14px_40px_rgba(255,94,98,0.10)] flex flex-col justify-between"
-      >
+      <!-- 1. عروستي (NEW) -->
+      <button type="button" data-open-game="aroosty"
+        class="group text-right bg-white rounded-[2rem] p-6 border-2 border-[#7B61FF]/30 shadow-[0_18px_45px_rgba(40,34,64,0.08)] hover:border-[#7B61FF] hover:-translate-y-1 transition flex flex-col justify-between" dir="rtl">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-14 h-14 rounded-2xl bg-[#FF5E62]/10 text-3xl flex items-center justify-center">
-              👑
-            </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold border border-emerald-200">
-              ● LIVE
-            </span>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-3xl">🎭</span>
+            <span class="px-3 py-1 rounded-full bg-[#7B61FF] text-white text-[11px] font-black">NEW</span>
           </div>
-          <h3 class="text-2xl font-extrabold mb-1 group-hover:text-[#FF5E62] transition-colors">
-            Who is more likely to...
-          </h3>
-          <p class="font-arabic text-base font-bold text-[#7B61FF] mb-3 leading-relaxed">
-            مين أكتر واحد ممكن؟
-          </p>
-          <p class="text-sm text-[#585070] leading-relaxed mb-6">
-            Real-time multiplayer voting from everyone's phone with custom selfies, 30-second timers, bar charts, and a winner spotlight.
+          <h2 class="font-arabic text-2xl font-black mb-1.5">عروستي</h2>
+          <p class="font-arabic text-xs font-bold text-[#585070] leading-relaxed">
+            5 تلميحات متدرجة · 60 ثانية · بازر فعلي · رول طبول ثانيتين · مشاهير، أكلات، مهن، تاريخ.
           </p>
         </div>
-        <div class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FF5E62] to-[#FF9966] text-white font-extrabold text-sm text-center shadow-md group-hover:shadow-lg transition-shadow">
-          Play Now →
+        <div class="mt-6 flex items-center justify-between text-xs font-black text-[#7B61FF]">
+          <span>العب الآن</span>
+          <span>←</span>
         </div>
-      </a>
+      </button>
 
-      <!-- Game 2: Jeopardy (LIVE) -->
-      <a
-        href="https://jeopardy-game-rouge.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="card-hover group bg-white rounded-[2rem] p-7 border-2 border-[#7B61FF]/20 shadow-[0_14px_40px_rgba(123,97,255,0.10)] flex flex-col justify-between"
-      >
+      <!-- 2. Who is more likely to... -->
+      <button type="button" data-open-game="likely"
+        class="group text-left bg-white rounded-[2rem] p-6 border border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-[#FF5E62] hover:-translate-y-1 transition flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-14 h-14 rounded-2xl bg-[#7B61FF]/10 text-3xl flex items-center justify-center">
-              🧠
-            </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold border border-emerald-200">
-              ● LIVE
-            </span>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-3xl">👀</span>
+            <span class="px-3 py-1 rounded-full bg-[#FF5E62]/10 text-[#FF5E62] text-[11px] font-extrabold">PARTY</span>
           </div>
-          <h3 class="text-2xl font-extrabold mb-1 group-hover:text-[#7B61FF] transition-colors">
-            Jeopardy
-          </h3>
-          <p class="font-arabic text-base font-bold text-[#585070] mb-3 leading-relaxed">
-            جيبردي مصري
-          </p>
-          <p class="text-sm text-[#585070] leading-relaxed mb-6">
-            Team trivia board with categories, escalating points, buzzer timers, and surprise double-score cards.
+          <h2 class="text-xl font-black mb-1.5">Who is more likely to...</h2>
+          <p class="text-xs font-bold text-[#585070] leading-relaxed">
+            Fast group prompts for friends and family nights with instant vote tallies.
           </p>
         </div>
-        <div class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#7B61FF] to-[#5E60CE] text-white font-extrabold text-sm text-center shadow-md group-hover:shadow-lg transition-shadow">
-          Play Now →
+        <div class="mt-6 flex items-center justify-between text-xs font-black text-[#FF5E62]">
+          <span>Open Game</span>
+          <span>→</span>
         </div>
-      </a>
+      </button>
 
-      <!-- Game 3: Blind Music Trivia (LIVE) -->
-      <a
-        href="https://music-trivia-neon.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="card-hover group bg-white rounded-[2rem] p-7 border-2 border-[#FFB800]/25 shadow-[0_14px_40px_rgba(255,184,0,0.10)] flex flex-col justify-between"
-      >
+      <!-- 3. Blind Music Trivia -->
+      <button type="button" data-open-game="music"
+        class="group text-left bg-white rounded-[2rem] p-6 border border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-amber-400 hover:-translate-y-1 transition flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-14 h-14 rounded-2xl bg-[#FFB800]/15 text-3xl flex items-center justify-center">
-              🎵
-            </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold border border-emerald-200">
-              ● LIVE
-            </span>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-3xl">🎧</span>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">AUDIO</span>
           </div>
-          <h3 class="text-2xl font-extrabold mb-1 group-hover:text-[#d97706] transition-colors">
-            Blind Music Trivia
-          </h3>
-          <p class="font-arabic text-base font-bold text-[#7B61FF] mb-3 leading-relaxed">
-            تحدي الأغاني — بدون حرق
-          </p>
-          <p class="text-sm text-[#585070] leading-relaxed mb-6">
-            Spoiler-free 8-second audio clips mixing Egyptian pop, 2000s hits, Amr Diab, Umm Kulthum, and George Wassouf with 15s buzzers.
+          <h2 class="text-xl font-black mb-1.5">Blind Music Trivia</h2>
+          <p class="text-xs font-bold text-[#585070] leading-relaxed">
+            12-track rounds (2 Popular · 6 Mid · 4 Niche), lyrics cues, and verse cutoffs.
           </p>
         </div>
-        <div class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#FFB800] to-[#FF5E62] text-white font-extrabold text-sm text-center shadow-md group-hover:shadow-lg transition-shadow">
-          Play Now →
+        <div class="mt-6 flex items-center justify-between text-xs font-black text-amber-700">
+          <span>Open Game</span>
+          <span>→</span>
         </div>
-      </a>
+      </button>
 
-      <!-- Game 4: Heads Up! / Charades TV (LIVE) -->
-      <a
-        href="https://charades-roan-sigma.vercel.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="card-hover group bg-white rounded-[2rem] p-7 border-2 border-[#10B981]/25 shadow-[0_14px_40px_rgba(16,185,129,0.10)] flex flex-col justify-between"
-      >
+      <!-- 4. Jeopardy (Live External Link) -->
+      <a href="https://jeopardy-game-rouge.vercel.app" target="_blank" rel="noopener noreferrer"
+        class="group text-left bg-white rounded-[2rem] p-6 border border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-[#282240] hover:-translate-y-1 transition flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-14 h-14 rounded-2xl bg-[#10B981]/15 text-3xl flex items-center justify-center">
-              🎭
-            </div>
-            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold border border-emerald-200">
-              ● LIVE
-            </span>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-3xl">🧠</span>
+            <span class="px-3 py-1 rounded-full bg-[#282240]/10 text-[#282240] text-[11px] font-extrabold">LIVE APP</span>
           </div>
-          <h3 class="text-2xl font-extrabold mb-1 group-hover:text-[#059669] transition-colors">
-            Heads Up! TV
-          </h3>
-          <p class="font-arabic text-base font-bold text-[#585070] mb-3 leading-relaxed">
-            بدون كلام — لعبة التلفزيون
-          </p>
-          <p class="text-sm text-[#585070] leading-relaxed mb-6">
-            Big-screen charades with Egyptian movies, classic plays, celebrities, and phrases, plus timers, skips, and team scoring.
+          <h2 class="text-xl font-black mb-1.5">Jeopardy</h2>
+          <p class="text-xs font-bold text-[#585070] leading-relaxed">
+            Board game with 3D flips, buzzer timer, and double-score cards.
           </p>
         </div>
-        <div class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-extrabold text-sm text-center shadow-md group-hover:shadow-lg transition-shadow">
-          Play Now →
+        <div class="mt-6 flex items-center justify-between text-xs font-black text-[#282240]">
+          <span>Launch Board</span>
+          <span>↗</span>
         </div>
       </a>
 
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="w-full py-6 text-center text-xs font-semibold text-[#585070]/70">
-    Hosted for Saafan's Game night
-  </footer>
+  <!-- EMBEDDED GAME VIEW (AROOSTY + PLACEHOLDER VIEWS) -->
+  <section id="gameView" class="hidden flex-1 w-full max-w-6xl mx-auto px-6 pb-12">
+    <div id="aroostyMount" class="hidden">
+      <div class="bg-white rounded-[2.2rem] p-7 border border-[#282240]/10 shadow-[0_18px_50px_rgba(40,34,64,0.08)] text-center" dir="rtl">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#7B61FF]/10 text-[#7B61FF] text-xs font-black mb-3">عروستي • جاهزة للدمج</span>
+        <h2 class="text-3xl font-black mb-2">عروستي</h2>
+        <p class="text-sm font-bold text-[#585070] max-w-xl mx-auto mb-6">
+          الصق كود شاشات ومحرّك <strong>عروستي</strong> (Intro ← Teams ← Orientation ← 5 Clues / 60s / Lockout / 2s Drumroll) داخل هذا القسم أو افتحه كـ route مستقل داخل تطبيقك.
+        </p>
+        <div class="inline-flex flex-wrap gap-2 justify-center text-xs font-black">
+          <span class="px-3 py-1.5 rounded-xl bg-[#f5f3ff] text-[#7B61FF]">2 Easy · 6 Mid · 4 Niche</span>
+          <span class="px-3 py-1.5 rounded-xl bg-[#fff1f2] text-[#FF5E62]">Physical Buzzer Lockout</span>
+          <span class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800">Celebrity Last-Name Rule</span>
+        </div>
+      </div>
+    </div>
 
+    <div id="likelyMount" class="hidden bg-white rounded-[2.2rem] p-7 border border-[#282240]/10 text-center">
+      <h2 class="text-2xl font-black mb-2">Who is more likely to...</h2>
+      <p class="text-sm font-bold text-[#585070]">Connect your existing "Who is more likely to..." component here.</p>
+    </div>
+
+    <div id="musicMount" class="hidden bg-white rounded-[2.2rem] p-7 border border-[#282240]/10 text-center">
+      <h2 class="text-2xl font-black mb-2">Blind Music Trivia</h2>
+      <p class="text-sm font-bold text-[#585070]">Connect your Blind Music Trivia shell here.</p>
+    </div>
+  </section>
+
+  <script>
+    const hubScreen = document.getElementById("hubScreen");
+    const gameView = document.getElementById("gameView");
+    const hubBtn = document.getElementById("hubBtn");
+    const mounts = {
+      aroosty: document.getElementById("aroostyMount"),
+      likely: document.getElementById("likelyMount"),
+      music: document.getElementById("musicMount")
+    };
+
+    document.querySelectorAll("[data-open-game]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.openGame;
+        hubScreen.classList.add("hidden");
+        gameView.classList.remove("hidden");
+        hubBtn.classList.remove("hidden");
+        Object.entries(mounts).forEach(([k, el]) => el.classList.toggle("hidden", k !== key));
+      });
+    });
+
+    hubBtn.addEventListener("click", () => {
+      gameView.classList.add("hidden");
+      hubBtn.classList.add("hidden");
+      hubScreen.classList.remove("hidden");
+    });
+  </script>
 </body>
 </html>
