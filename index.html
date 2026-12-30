@@ -39,108 +39,102 @@
 
   <!-- GAMES NIGHT HUB SCREEN -->
   <main id="hubScreen" class="flex-1 w-full max-w-6xl mx-auto px-6 py-6">
-<div class="flex flex-wrap justify-center gap-5">
-  <!-- كل كارت ياخد العرض ده -->
-  <div class="w-full md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)] ...">
-    ...
+<div class="flex flex-wrap justify-center gap-5 items-stretch">
+  <!-- 1. Arosty -->
+  <a href="https://arosty.vercel.app" target="_blank" rel="noopener"
+     class="group w-full md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)] text-left bg-white rounded-[2rem] p-6 border-2 border-[#7B61FF]/30 shadow-[0_18px_45px_rgba(40,34,64,0.08)] hover:border-[#7B61FF] hover:-translate-y-1 transition flex flex-col justify-between h-full">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="text-3xl">🎭</span>
+        <span class="px-3 py-1 rounded-full bg-[#7B61FF] text-white text-[11px] font-black">NEW</span>
+      </div>
+      <h2 class="text-2xl font-black mb-1.5">Arosty</h2>
+      <p class="text-xs font-bold text-[#585070] leading-relaxed">
+        5 progressive clues, 60s timer, buzzer lockout, 2s drumroll · Celebrities, Food, Jobs, History.
+      </p>
+    </div>
+    <div class="mt-6 flex items-center justify-between text-xs font-black text-[#7B61FF]">
+      <span>Open Game</span>
+      <span>→</span>
+    </div>
+  </a>
+
+  <!-- 2. Charades -->
+  <a href="https://YOUR-CHARADES-URL.vercel.app" target="_blank" rel="noopener"
+     class="group w-full md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)] text-left bg-white rounded-[2rem] p-6 border-2 border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-[#FF5E62] hover:-translate-y-1 transition flex flex-col justify-between h-full">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="text-3xl">🎬</span>
+        <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">PARTY</span>
+      </div>
+      <h2 class="text-2xl font-black mb-1.5">Charades</h2>
+      <p class="text-xs font-bold text-[#585070] leading-relaxed">
+        Act it out without speaking, beat the timer, and rack up team points.
+      </p>
+    </div>
+    <div class="mt-6 flex items-center justify-between text-xs font-black text-[#FF5E62]">
+      <span>Open Game</span>
+      <span>→</span>
+    </div>
+  </a>
+
+  <!-- 3. Who is more likely to... -->
+  <button type="button" data-open-game="likely"
+          class="group w-full md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)] text-left bg-white rounded-[2rem] p-6 border-2 border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-[#FF5E62] hover:-translate-y-1 transition flex flex-col justify-between h-full">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="text-3xl">👀</span>
+        <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">PARTY</span>
+      </div>
+      <h2 class="text-2xl font-black mb-1.5">Who is more likely to...</h2>
+      <p class="text-xs font-bold text-[#585070] leading-relaxed">
+        Fast group prompts for friends and family nights with instant vote tallies.
+      </p>
+    </div>
+    <div class="mt-6 flex items-center justify-between text-xs font-black text-[#FF5E62]">
+      <span>Open Game</span>
+      <span>→</span>
+    </div>
+  </button>
+
+  <!-- 4. Blind Music Trivia -->
+  <button type="button" data-open-game="music"
+          class="group w-full md:w-[calc(50%-0.625rem)] lg:w-[calc(50%-0.625rem)] text-left bg-white rounded-[2rem] p-6 border-2 border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-amber-400 hover:-translate-y-1 transition flex flex-col justify-between h-full">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="text-3xl">🎧</span>
+        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black">AUDIO</span>
+      </div>
+      <h2 class="text-2xl font-black mb-1.5">Blind Music Trivia</h2>
+      <p class="text-xs font-bold text-[#585070] leading-relaxed">
+        12-track rounds (2 Popular · 6 Mid · 4 Niche), lyrics cues, and verse cutoffs.
+      </p>
+    </div>
+    <div class="mt-6 flex items-center justify-between text-xs font-black text-amber-700">
+      <span>Open Game</span>
+      <span>→</span>
+    </div>
+  </button>
+
+  <!-- 5. Jeopardy -->
+  <a href="https://jeopardy-game-rouge.vercel.app" target="_blank" rel="noopener"
+     class="group w-full md:w-[calc(50%-0.625rem)] lg:w-[calc(50%-0.625rem)] text-left bg-white rounded-[2rem] p-6 border-2 border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-[#7B61FF] hover:-translate-y-1 transition flex flex-col justify-between h-full">
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="text-3xl">🧠</span>
+        <span class="px-3 py-1 rounded-full bg-[#7B61FF]/10 text-[#7B61FF] text-[11px] font-black">LIVE APP</span>
+      </div>
+      <h2 class="text-2xl font-black mb-1.5">Jeopardy</h2>
+      <p class="text-xs font-bold text-[#585070] leading-relaxed">
+        Board game with 3D flips, buzzer timer, and double-score cards.
+      </p>
+    </div>
+    <div class="mt-6 flex items-center justify-between text-xs font-black text-[#7B61FF]">
+      <span>Launch Board</span>
+      <span>↗</span>
+    </div>
+  </a>
 </div>
-</div>
-     <!-- 1. Arosty (NEW) -->
-<a href="https://arosty.vercel.app" target="_blank" rel="noopener"
-   class="group text-left bg-white rounded-[2rem] p-6 border-2 border-[#7B61FF]/30 shadow-[0_18px_45px_rgba(40,34,64,0.08)] hover:border-[#7B61FF] hover:-translate-y-1 transition flex flex-col justify-between">
-  <div>
-    <div class="flex items-center justify-between gap-2 mb-4">
-      <span class="text-3xl">🎭</span>
-      <span class="px-3 py-1 rounded-full bg-[#7B61FF] text-white text-[11px] font-black">NEW</span>
-    </div>
-    <h2 class="text-2xl font-black mb-1.5">Arosty</h2>
-    <p class="text-xs font-bold text-[#585070] leading-relaxed">
-      5 progressive clues, 60s timer, buzzer lockout, 2s drumroll · Celebrities, Food, Jobs, History.
-    </p>
-  </div>
-  <div class="mt-6 flex items-center justify-between text-xs font-black text-[#7B61FF]">
-    <span>Open Game</span>
-    <span>→</span>
-  </div>
-</a>
-      <!-- Charades -->
-<a href="https://YOUR-CHARADES-URL.vercel.app" target="_blank" rel="noopener"
-   class="group text-left bg-white rounded-[2rem] p-6 border-2 border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-[#FF5E62] hover:-translate-y-1 transition flex flex-col justify-between">
-  <div>
-    <div class="flex items-center justify-between gap-2 mb-4">
-      <span class="text-3xl">🎬</span>
-      <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black">PARTY</span>
-    </div>
-    <h2 class="text-2xl font-black mb-1.5">Charades</h2>
-    <p class="text-xs font-bold text-[#585070] leading-relaxed">
-      Act it out without speaking, beat the timer, and rack up team points.
-    </p>
-  </div>
-  <div class="mt-6 flex items-center justify-between text-xs font-black text-[#FF5E62]">
-    <span>Open Game</span>
-    <span>→</span>
-  </div>
-</a>
-      </button>
-
-      <!-- 2. Who is more likely to... -->
-      <button type="button" data-open-game="likely"
-        class="group text-left bg-white rounded-[2rem] p-6 border border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-[#FF5E62] hover:-translate-y-1 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="text-3xl">👀</span>
-            <span class="px-3 py-1 rounded-full bg-[#FF5E62]/10 text-[#FF5E62] text-[11px] font-extrabold">PARTY</span>
-          </div>
-          <h2 class="text-xl font-black mb-1.5">Who is the most likely to...</h2>
-          <p class="text-xs font-bold text-[#585070] leading-relaxed">
-            Fast group prompts for friends and family nights with instant vote tallies.
-          </p>
-        </div>
-        <div class="mt-6 flex items-center justify-between text-xs font-black text-[#FF5E62]">
-          <span>Open Game</span>
-          <span>→</span>
-        </div>
-      </button>
-
-      <!-- 3. Blind Music Trivia -->
-      <button type="button" data-open-game="music"
-        class="group text-left bg-white rounded-[2rem] p-6 border border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-amber-400 hover:-translate-y-1 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="text-3xl">🎧</span>
-            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">AUDIO</span>
-          </div>
-          <h2 class="text-xl font-black mb-1.5">Blind Music Trivia</h2>
-          <p class="text-xs font-bold text-[#585070] leading-relaxed">
-            12-track rounds (2 Popular · 6 Mid · 4 Niche), lyrics cues, and verse cutoffs.
-          </p>
-        </div>
-        <div class="mt-6 flex items-center justify-between text-xs font-black text-amber-700">
-          <span>Open Game</span>
-          <span>→</span>
-        </div>
-      </button>
-
-      <!-- 4. Jeopardy (Live External Link) -->
-      <a href="https://jeopardy-game-rouge.vercel.app" target="_blank" rel="noopener noreferrer"
-        class="group text-left bg-white rounded-[2rem] p-6 border border-[#282240]/10 shadow-[0_18px_45px_rgba(40,34,64,0.06)] hover:border-[#282240] hover:-translate-y-1 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <span class="text-3xl">🧠</span>
-            <span class="px-3 py-1 rounded-full bg-[#282240]/10 text-[#282240] text-[11px] font-extrabold">LIVE APP</span>
-          </div>
-          <h2 class="text-xl font-black mb-1.5">Jeopardy</h2>
-          <p class="text-xs font-bold text-[#585070] leading-relaxed">
-            Board game with 3D flips, buzzer timer, and double-score cards.
-          </p>
-        </div>
-        <div class="mt-6 flex items-center justify-between text-xs font-black text-[#282240]">
-          <span>Launch Board</span>
-          <span>↗</span>
-        </div>
-      </a>
-
-    </div>
   </main>
 
   <!-- EMBEDDED GAME VIEW (AROOSTY + PLACEHOLDER VIEWS) -->
